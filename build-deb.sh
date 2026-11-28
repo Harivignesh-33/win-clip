@@ -2,7 +2,7 @@
 # Builds dist/winclip_<version>_all.deb
 set -e
 umask 022
-VERSION="${VERSION:-1.0.1}"
+VERSION="${VERSION:-1.0.2}"
 SRC="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(mktemp -d)"; trap 'rm -rf "$ROOT"' EXIT
 P="$ROOT/winclip"

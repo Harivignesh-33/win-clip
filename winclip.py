@@ -1396,6 +1396,14 @@ class WinClip:
 # ----------------------------------------------------------------------------- application
 
 
+def print_command_output(cmdline, message):
+    if hasattr(cmdline, "print_literal"):
+        cmdline.print_literal(message)
+    else:
+        # Older GLib exposes only the virtual method through PyGObject.
+        cmdline.do_print_literal(cmdline, message)
+
+
 class App(Gtk.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
@@ -1417,7 +1425,6 @@ class App(Gtk.Application):
         args = cmdline.get_arguments()[1:]
         cmd = args[0] if args else "--toggle"
         ui = self.ui
-        print_message = getattr(cmdline, "print_literal", None) or cmdline.do_print_literal
         if cmd in ("--daemon", "--background"):
             pass
         elif cmd == "--show":
@@ -1425,16 +1432,16 @@ class App(Gtk.Application):
         elif cmd == "--hide":
             ui.hide()
         elif cmd == "--setup-shortcut":
-            print_message("Super+V set.\n" if setup_shortcut() else "GNOME not found.\n")
+            print_command_output(cmdline, "Super+V set.\n" if setup_shortcut() else "GNOME not found.\n")
         elif cmd == "--remove-shortcut":
             remove_shortcut()
             ui.config["shortcut_done"] = True   # don't re-add on next start
             ui.save_config()
-            print_message("Super+V shortcut removed.\n")
+            print_command_output(cmdline, "Super+V shortcut removed.\n")
         elif cmd == "--quit":
             self.quit()
         elif cmd in ("-h", "--help"):
-            print_message("usage: winclip [--toggle|--show|--hide|--daemon|--quit|--setup-shortcut|--remove-shortcut]\n")
+            print_command_output(cmdline, "usage: winclip [--toggle|--show|--hide|--daemon|--quit|--setup-shortcut|--remove-shortcut]\n")
         else:
             ui.toggle()
         return 0

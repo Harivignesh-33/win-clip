@@ -10,7 +10,7 @@
 ![Python](https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-22c55e)
 
-**[Download WinClip v1.0.1 (.deb)](https://github.com/Harivignesh-33/win-clip/releases/download/v1.0.1/winclip_1.0.1_all.deb)** · [View releases](https://github.com/Harivignesh-33/win-clip/releases)
+**[Download WinClip v1.0.2 (.deb)](https://github.com/Harivignesh-33/win-clip/releases/download/v1.0.2/winclip_1.0.2_all.deb)** · [View releases](https://github.com/Harivignesh-33/win-clip/releases)
 
 <img src="docs/screenshots/history-dark.png" width="400" alt="WinClip clipboard history, dark theme">
 &nbsp;&nbsp;
@@ -45,10 +45,10 @@
 
 ### Debian / Ubuntu
 
-Download the [WinClip v1.0.1 Debian package](https://github.com/Harivignesh-33/win-clip/releases/download/v1.0.1/winclip_1.0.1_all.deb), then run this from the download folder.
+Download the [WinClip v1.0.2 Debian package](https://github.com/Harivignesh-33/win-clip/releases/download/v1.0.2/winclip_1.0.2_all.deb), then run this from the download folder.
 
 ```sh
-sudo apt install ./winclip_1.0.1_all.deb
+sudo apt install ./winclip_1.0.2_all.deb
 ```
 
 Open WinClip from the app menu, then press <kbd>Super</kbd> + <kbd>V</kbd>. The package sets up autostart and installs the system rules for auto-paste.
