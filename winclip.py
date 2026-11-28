@@ -1417,6 +1417,7 @@ class App(Gtk.Application):
         args = cmdline.get_arguments()[1:]
         cmd = args[0] if args else "--toggle"
         ui = self.ui
+        print_message = getattr(cmdline, "print_literal", None) or cmdline.do_print_literal
         if cmd in ("--daemon", "--background"):
             pass
         elif cmd == "--show":
@@ -1424,16 +1425,16 @@ class App(Gtk.Application):
         elif cmd == "--hide":
             ui.hide()
         elif cmd == "--setup-shortcut":
-            cmdline.print_literal("Super+V set.\n" if setup_shortcut() else "GNOME not found.\n")
+            print_message("Super+V set.\n" if setup_shortcut() else "GNOME not found.\n")
         elif cmd == "--remove-shortcut":
             remove_shortcut()
             ui.config["shortcut_done"] = True   # don't re-add on next start
             ui.save_config()
-            cmdline.print_literal("Super+V shortcut removed.\n")
+            print_message("Super+V shortcut removed.\n")
         elif cmd == "--quit":
             self.quit()
         elif cmd in ("-h", "--help"):
-            cmdline.print_literal("usage: winclip [--toggle|--show|--hide|--daemon|--quit|--setup-shortcut|--remove-shortcut]\n")
+            print_message("usage: winclip [--toggle|--show|--hide|--daemon|--quit|--setup-shortcut|--remove-shortcut]\n")
         else:
             ui.toggle()
         return 0
