@@ -57,9 +57,7 @@ echo 'KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node
   > "$P/usr/lib/udev/rules.d/70-winclip-uinput.rules"
 echo uinput > "$P/usr/lib/modules-load.d/winclip.conf"
 
-cat > "$P/usr/share/doc/winclip/copyright" <<'D'
-WinClip - clipboard history for Linux. Provided as-is.
-D
+install -m 644 "$SRC/LICENSE" "$P/usr/share/doc/winclip/copyright"
 
 SIZE=$(du -sk "$P" | cut -f1)
 cat > "$P/DEBIAN/control" <<D
@@ -115,5 +113,5 @@ chmod 755 "$P/DEBIAN/postinst" "$P/DEBIAN/prerm" "$P/DEBIAN/postrm"
 
 mkdir -p "$SRC/dist"
 OUT="$SRC/dist/winclip_${VERSION}_all.deb"
-fakeroot dpkg-deb --build -Zxz "$P" "$OUT" >/dev/null
+dpkg-deb --root-owner-group --build -Zxz "$P" "$OUT" >/dev/null
 echo "$OUT"

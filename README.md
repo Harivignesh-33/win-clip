@@ -10,6 +10,8 @@
 ![Python](https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-22c55e)
 
+**[Download WinClip v1.0.0 (.deb)](https://github.com/Harivignesh-33/win-clip/releases/download/v1.0.0/winclip_1.0.0_all.deb)** · [View releases](https://github.com/Harivignesh-33/win-clip/releases)
+
 <img src="docs/screenshots/history-dark.png" width="400" alt="WinClip clipboard history, dark theme">
 &nbsp;&nbsp;
 <img src="docs/screenshots/history-light.png" width="400" alt="WinClip clipboard history, light theme">
@@ -41,6 +43,18 @@
 
 ## 🚀 Install
 
+### Debian / Ubuntu
+
+Download the [WinClip v1.0.0 Debian package](https://github.com/Harivignesh-33/win-clip/releases/download/v1.0.0/winclip_1.0.0_all.deb), then run this from the download folder.
+
+```sh
+sudo apt install ./winclip_1.0.0_all.deb
+```
+
+Open WinClip from the app menu, then press <kbd>Super</kbd> + <kbd>V</kbd>. The package sets up autostart and installs the system rules for auto-paste.
+
+### From source
+
 ```sh
 git clone https://github.com/Harivignesh-33/win-clip.git
 cd win-clip
@@ -51,7 +65,7 @@ sudo ./enable-autopaste.sh   # optional: lets WinClip paste for you
 Needs Python 3 with GTK 3 bindings (`python3-gi`, preinstalled on Ubuntu/GNOME).
 For the tray icon also install `gir1.2-ayatanaappindicator3-0.1`.
 
-**Prefer a package?** Run `./build-deb.sh`, then install the `.deb` from `dist/`.
+To build the package yourself on Debian or Ubuntu, run `./build-deb.sh`. The `.deb` will be in `dist/`.
 
 ## ⌨️ Keyboard
 
@@ -83,6 +97,15 @@ winclip --remove-shortcut
 | Settings | `~/.config/winclip/config.json` (also editable from the ⚙ menu) |
 
 ## 🧹 Uninstall
+
+If you installed the Debian package, run the following commands to restore GNOME's shortcut and remove WinClip.
+
+```sh
+winclip --remove-shortcut
+sudo apt remove winclip
+```
+
+If you installed from source, run this from the checkout.
 
 ```sh
 ./uninstall.sh
